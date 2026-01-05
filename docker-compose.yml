@@ -1,0 +1,25 @@
+services:
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: global_pgadmin
+    restart: always
+    environment:
+      # These use the variables from your existing .env file
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
+      # This is a helpful 2026 setting to prevent session timeouts during dev
+      PGADMIN_CONFIG_ENHANCED_COOKIE_PROTECTION: "False"
+    ports:
+      - "8085:80"
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+    networks:
+      - global_pgadmin-network
+
+networks:
+  global_pgadmin-network:
+    name: global_pgadmin-network
+    driver: bridge
+
+volumes:
+  pgadmin-data:
