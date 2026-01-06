@@ -55,9 +55,12 @@ volumes:
 
 * Take note that the service is attacheed to the _global_pgadmin-network_ making it accessible to our pgadmin4 instance we just set up
 
-### 🌍 Environment Variables
+### 🌍 Environment Variables (TODO)
 
 ### Accessing a Postgres DB with this Container 
+(Upcoming — I might be lazy sometimes I KNOW)
+
+_Maybe listen to some [music](https://youtu.be/KMOOr7GEkj8?si=NUNj17oHjVxqLeQf&t=39) ?_
 
 
 ### 🛠️ Troubleshooting
