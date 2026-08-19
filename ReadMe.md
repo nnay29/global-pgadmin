@@ -58,6 +58,70 @@ volumes:
 ### 🌍 Environment Variables (TODO)
 
 ### Accessing a Postgres DB with this Container 
+To connect your pgAdmin instance to another PostgreSQL container running on your machine, follow these steps:
+
+---
+
+## 1. Attach the Postgres Container to the Network
+
+Make sure your target PostgreSQL service is connected to the same Docker network used by pgAdmin (`global_pgadmin-network`).
+
+In the `docker-compose.yml` file of your Postgres service, specify the external network:
+
+```yaml
+services:
+  postgres:
+    image: postgres:16
+    container_name: my_postgres
+    environment:
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: mydb
+    networks:
+      - global_pgadmin-network
+
+networks:
+  global_pgadmin-network:
+    external: true  # Reuses the network created by global-pgadmin
+
+```
+
+> **Note:** If you are running a container manually without Docker Compose, attach it using the `--network` flag:
+> ```bash
+> docker run --name my_postgres --network global_pgadmin-network -e POSTGRES_PASSWORD=mypassword -d postgres:16
+> 
+> ```
+> 
+> 
+
+---
+
+## 2. Register the Server in pgAdmin
+
+1. Open **pgAdmin** in your browser at `http://localhost:8085` (or whichever port you set).
+2. Log in using the credentials configured in your `.env` file (`PGADMIN_DEFAULT_EMAIL` and `PGADMIN_DEFAULT_PASSWORD`).
+3. In the left navigation pane, right-click **Servers** $\rightarrow$ **Register** $\rightarrow$ **Server...**
+
+---
+
+## 3. Fill in the Connection Details
+
+### **General Tab**
+
+* **Name:** Give your server a friendly name (e.g., `My Postgres DB`).
+
+### **Connection Tab**
+
+* **Host name/address:** Enter the **Docker container name** or **service name** (e.g., `my_postgres` or `postgres`).
+> ⚠️ **Crucial:** Do **not** use `localhost` or `127.0.0.1`, as `localhost` inside pgAdmin refers to the pgAdmin container itself, not your host machine or Postgres container.
+
+
+* **Port:** `5432` (or your Postgres container's internal port).
+* **Maintenance database:** `mydb` (or `postgres`).
+* **Username:** `myuser` (or your configured `POSTGRES_USER`).
+* **Password:** `mypassword` (or your configured `POSTGRES_PASSWORD`).
+
+Click **Save**. You should now be connected to your PostgreSQL container!
 (Upcoming — I might be lazy sometimes I KNOW)
 
 _Maybe listen to some [music](https://youtu.be/KMOOr7GEkj8?si=NUNj17oHjVxqLeQf&t=39) ?_
